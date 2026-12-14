@@ -1,6 +1,5 @@
 const API_BASE = '/api';
 
-// Referências do DOM
 const loginSection = document.getElementById('loginSection');
 const heroSection = document.getElementById('heroSection');
 const dashboardSection = document.getElementById('dashboardSection');
@@ -22,7 +21,6 @@ const searchInput = document.getElementById('searchInput');
 const detailIdBadge = document.getElementById('detailIdBadge');
 const detailContent = document.getElementById('detailContent');
 
-// Armazenamento local de contingência (caso o back-end Java ainda não esteja ativo)
 const STORAGE_KEY = 'turbofix_cadastros_demo';
 
 function getLocalCadastros() {
@@ -155,14 +153,12 @@ cadastroForm.addEventListener('submit', async (e) => {
 
         if (!response.ok) throw new Error('Falha no back-end');
     } catch (err) {
-        // Guarda localmente se o back-end ainda não estiver ligado
         const lista = getLocalCadastros();
         novoCadastro.id = lista.length ? Math.max(...lista.map((i) => i.id)) + 1 : 1;
         lista.push(novoCadastro);
         saveLocalCadastros(lista);
     }
 
-    // Feedback obrigatório de sucesso
     toastSuccess.classList.remove('hidden');
     setTimeout(() => toastSuccess.classList.add('hidden'), 4000);
 
